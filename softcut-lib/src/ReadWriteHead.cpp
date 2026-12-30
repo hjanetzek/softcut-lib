@@ -20,7 +20,9 @@ void ReadWriteHead::init(FadeCurves *fc) {
     active = 0;
     rate = 1.f;
     setFadeTime(0.1f);
+#ifdef SOFTCUT_TEST_BUFFERS
     testBuf.init();
+#endif
     queuedCrossfade = 0;
     queuedCrossfadeFlag = false;
     head[0].init(fc);

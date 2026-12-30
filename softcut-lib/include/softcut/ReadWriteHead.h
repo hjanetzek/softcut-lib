@@ -8,7 +8,11 @@
 #include <cstdint>
 #include "SubHead.h"
 #include "Types.h"
+// SOFTCUT_TEST_BUFFERS: each head keeps a TestBuffers (6 x 131072 floats, about 3 MB) to trace its
+// phases for plotting (TestBuffers::print); off by default, it isn't called in normal use
+#ifdef SOFTCUT_TEST_BUFFERS
 #include "TestBuffers.h"
+#endif
 #include "FadeCurves.h"
 
 namespace softcut {
@@ -89,7 +93,9 @@ namespace softcut {
         int recOnceHead; // keeps track of which subhead is writing
 
         rate_t rate;    // current rate
+#ifdef SOFTCUT_TEST_BUFFERS
         TestBuffers testBuf;
+#endif
     };
 }
 #endif //CUTFADEVOICE_CUTFADEVOICELOGIC_H
